@@ -1,0 +1,83 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+*.egg-info/
+dist/
+build/
+
+# Virtual Environments
+venv/
+env/
+ENV/
+.venv
+.env
+
+# Environment variables
+.env.local
+.env.*.local
+
+# Logs and databases
+*.log
+*.pot
+.webassets-cache
+instance/
+.pytest_cache/
+
+# Audio/Video uploads
+uploads/
+results/
+*.mp3
+*.wav
+*.mp4
+*.m4a
+
+# Models and cache
+models/
+.cache/
+*.pt
+*.pth
+pretrained_models/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*.ipynb
+
+# IDE
+.vscode
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# OS specific
+.DS_Store
+Thumbs.db
+.AppleDouble
+.LSOverride
+._*
+
+# Development
+.pytest_cache
+.coverage
+htmlcov/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Package management
+*.egg-info
+*.eggs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# IDE settings
+.pylintrc
+.flake8
+

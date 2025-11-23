@@ -1,0 +1,56 @@
+@startuml
+title MeetWise - System Overview
+
+skinparam backgroundColor #FFFFFF
+skinparam componentStyle rectangle
+skinparam handwritten false
+skinparam linetype ortho
+skinparam monochrome true
+skinparam arrowColor black
+skinparam sequenceArrowType solid
+
+actor User
+actor "Meeting Owner" as Owner
+
+package "External Services" {
+  component StreamIO as "Stream.io"
+  component Clerk as "Clerk Auth"
+  component HF as "Hugging Face"
+}
+
+package "MeetWise Platform" {
+  package "Frontend" {
+    component Frontend as "Next.js UI"
+  }
+
+  package "Backend (FastAPI)" {
+    component API as "API Gateway"
+    component Transcription as "Transcription Service"
+    component Diarization as "Diarization Service"
+    component Summarizer as "Summarization Service"
+    component Reporter as "Report Generator"
+    database Storage as "Storage"
+  }
+}
+
+User --> Frontend
+Owner --> Frontend
+
+Frontend --> StreamIO
+Frontend --> Clerk
+Frontend --> API
+
+API --> Clerk
+API --> Transcription
+Transcription --> Diarization
+Diarization --> Summarizer
+Transcription --> Summarizer
+Summarizer --> Reporter
+Reporter --> Storage
+API --> Storage
+API --> Frontend
+
+Transcription --> HF
+Summarizer --> HF
+
+@enduml

@@ -1,0 +1,228 @@
+@startuml MeetWise_UseCase_Diagram
+!define DIRECTION top to bottom
+'skinparam direction DIRECTION
+
+title MeetWise - Comprehensive Use Case Diagram
+skinparam backgroundColor #f5f5f5
+skinparam actor {
+    BackgroundColor #FFE6E6
+    BorderColor #CC0000
+}
+skinparam usecase {
+    BackgroundColor #E6F3FF
+    BorderColor #0066CC
+}
+skinparam system {
+    BackgroundColor #F0F0F0
+    BorderColor #333333
+}
+
+' ============================================
+' ACTORS
+' ============================================
+actor User as user
+actor "Meeting Owner" as owner
+actor "System\n(Backend)" as system
+actor "Stream.io" as streamio
+actor "Clerk Auth" as clerk
+
+' ============================================
+' SYSTEM BOUNDARY
+' ============================================
+rectangle "MeetWise Platform" {
+    
+    ' ============================================
+    ' AUTHENTICATION USE CASES
+    ' ============================================
+    rectangle "Authentication" {
+        usecase "UC-01: Sign In" as UC01
+        usecase "UC-02: Sign Up" as UC02
+    }
+    
+    ' ============================================
+    ' MEETING MANAGEMENT USE CASES
+    ' ============================================
+    rectangle "Meeting Management" {
+        usecase "UC-03: Schedule Meeting" as UC03
+        usecase "UC-04: Join Meeting" as UC04
+        usecase "UC-05: Create Personal\nMeeting Room" as UC05
+        usecase "UC-06: View Previous\nMeetings" as UC06
+        usecase "UC-07: View Upcoming\nMeetings" as UC07
+    }
+    
+    ' ============================================
+    ' VIDEO CONFERENCING USE CASES
+    ' ============================================
+    rectangle "Video Conferencing" {
+        usecase "UC-08: Start Video\nConference" as UC08
+        usecase "UC-09: Screen Share" as UC09
+        usecase "UC-10: Record Meeting" as UC10
+        usecase "UC-11: End Meeting" as UC11
+    }
+    
+    ' ============================================
+    ' TRANSCRIPTION & INTELLIGENCE USE CASES
+    ' ============================================
+    rectangle "Meeting Intelligence" {
+        usecase "UC-12: Upload Audio/\nVideo File" as UC12
+        usecase "UC-13: Automatic\nTranscription" as UC13
+        usecase "UC-14: Speaker\nIdentification" as UC14
+        usecase "UC-15: View\nTranscription" as UC15
+        usecase "UC-16: Generate\nAI Summary" as UC16
+        usecase "UC-20: Customize\nMeeting Title" as UC20
+    }
+    
+    ' ============================================
+    ' REPORT GENERATION USE CASES
+    ' ============================================
+    rectangle "Report Generation" {
+        usecase "UC-17: Download\nPDF Report" as UC17
+        usecase "UC-18: Download\nDOCX Report" as UC18
+        usecase "UC-19: Download\nTXT Report" as UC19
+    }
+    
+    ' ============================================
+    ' SYSTEM MONITORING USE CASES
+    ' ============================================
+    rectangle "System Monitoring" {
+        usecase "UC-21: Check Backend\nHealth" as UC21
+        usecase "UC-22: View System\nStatus" as UC22
+    }
+}
+
+' ============================================
+' ACTOR - USE CASE RELATIONSHIPS
+' ============================================
+
+' User interactions
+user --> UC01: attempts
+user --> UC02: attempts
+user --> UC04: performs
+user --> UC05: creates
+user --> UC06: accesses
+user --> UC07: accesses
+user --> UC08: starts
+user --> UC09: initiates
+user --> UC11: performs
+user --> UC12: uploads
+user --> UC15: views
+user --> UC17: downloads
+user --> UC18: downloads
+user --> UC19: downloads
+user --> UC20: customizes
+user --> UC22: checks
+
+' Meeting Owner interactions
+owner --> UC03: schedules
+owner --> UC04: joins
+owner --> UC10: records
+owner --> UC11: ends
+
+' System/Backend processing
+system --> UC13: executes
+system --> UC14: executes
+system --> UC16: executes
+system --> UC21: monitors
+
+' External service interactions
+streamio -.-> UC08: enables
+streamio -.-> UC09: enables
+streamio -.-> UC10: enables
+clerk -.-> UC01: authenticates
+clerk -.-> UC02: registers
+
+' ============================================
+' USE CASE DEPENDENCIES & INCLUDES
+' ============================================
+
+' Authentication dependencies
+UC01 -.down.> clerk: uses
+UC02 -.down.> clerk: uses
+
+' Meeting flow
+UC04 --> UC08: includes
+UC04 --> UC09: <<extend>>
+UC04 --> UC10: <<extend>>
+UC04 --> UC11: includes
+
+' Video conference dependencies
+UC08 --> UC21: includes
+UC09 -left-> UC08: extends
+UC10 -left-> UC08: extends
+UC11 -down-> UC21: includes
+
+' Transcription workflow
+UC12 --> UC13: includes
+UC13 --> UC14: includes
+UC14 --> UC15: includes
+UC12 --> UC20: <<extend>>
+UC15 --> UC16: includes
+
+' Report generation dependencies
+UC15 --> UC17: includes
+UC15 --> UC18: includes
+UC15 --> UC19: includes
+UC17 -right-> UC16: <<extend>>
+UC18 -right-> UC16: <<extend>>
+UC19 -right-> UC16: <<extend>>
+
+' Monitoring
+UC08 -down-> UC21: includes
+UC12 -down-> UC21: includes
+UC21 --> UC22: includes
+
+' ============================================
+' NOTES
+' ============================================
+
+note right of UC01
+  Clerk authentication with
+  email/password or OAuth
+end note
+
+note right of UC03
+  Schedule future meetings
+  with participants
+end note
+
+note right of UC08
+  Stream.io powered
+  real-time video/audio
+end note
+
+note right of UC12
+  Supports MP3, WAV, MP4, etc.
+  Max 500MB
+end note
+
+note right of UC13
+  Faster-Whisper model
+  5-30 min processing
+end note
+
+note right of UC14
+  PyAnnote for speaker
+  identification (SPEAKER_00+)
+end note
+
+note right of UC16
+  BART model generates
+  2-3 paragraph summary
+end note
+
+note right of UC17
+  Client-side PDF generation
+  using jsPDF
+end note
+
+note right of UC18
+  Backend DOCX generation
+  using python-docx
+end note
+
+note left of UC21
+  Health check every 30 sec
+  Ensures backend availability
+end note
+
+@enduml
